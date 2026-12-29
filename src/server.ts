@@ -1,16 +1,8 @@
-import { createServer } from "http";
+import { createServer, IncomingMessage, ServerResponse } from "http";
+import routeHandler from "./routes/route";
 
-const server = createServer((req, res) => {
-  if (req.url === "/" && req.method === "GET") {
-    res.writeHead(200, { "content-type": "application/json" });
-    res.end(JSON.stringify({ message: "This is root" }));
-  } else if (req.url?.startsWith("/products")) {
-    res.writeHead(200, { "content-type": "application/json" });
-    res.end(JSON.stringify({ message: "This is products route" }));
-  } else {
-    res.writeHead(404, { "content-type": "application/json" });
-    res.end(JSON.stringify({ message: "this root is not defined" }));
-  }
+const server = createServer((req: IncomingMessage, res: ServerResponse) => {
+  routeHandler(req, res);
 });
 
 server.listen(5000, () => {
