@@ -1,23 +1,8 @@
 import type { IncomingMessage, ServerResponse } from "http";
+import { productService } from "../service/product.service";
 
 const productHandler = (req: IncomingMessage, res: ServerResponse) => {
-  const products = [
-    {
-      Id: 1,
-      Name: "Mobile",
-      Price: 20,
-    },
-    {
-      Id: 2,
-      Name: "Mobile",
-      Price: 30,
-    },
-    {
-      Id: 3,
-      Name: "Mobile",
-      Price: 40,
-    },
-  ];
+  const products = productService();
   const url = req.url;
   const methode = req.method;
   if (url === "/products" && methode === "GET") {
